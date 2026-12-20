@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: longs-glory-ob56
+    runtime: python
+    rootDir: .
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    healthCheckPath: /api/ping
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: ADMIN_PASSWORD
+        sync: false

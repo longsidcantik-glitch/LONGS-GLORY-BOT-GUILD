@@ -1,0 +1,50 @@
+{
+  "3108408662": {
+    "last_info": {
+      "clan_id": "3108408662",
+      "clan_name": "Guild 3108408662",
+      "level": 1,
+      "member_count": 0,
+      "capacity": 55,
+      "captain_uid": 0,
+      "slogan": "",
+      "total_glory": 0,
+      "weekly_glory": 0,
+      "sync_ok": false,
+      "updated_at": 1797756768
+    },
+    "last_sync_at": 1797759039
+  },
+  "3071688135": {
+    "last_info": {
+      "clan_id": "3071688135",
+      "clan_name": "Guild 3071688135",
+      "level": 1,
+      "member_count": 0,
+      "capacity": 55,
+      "captain_uid": 0,
+      "slogan": "",
+      "total_glory": 0,
+      "weekly_glory": 0,
+      "sync_ok": false,
+      "updated_at": 1797757785
+    },
+    "last_sync_at": 1797759039
+  },
+  "3108200076": {
+    "last_info": {
+      "clan_id": "3108200076",
+      "clan_name": "Guild 3108200076",
+      "level": 1,
+      "member_count": 0,
+      "capacity": 55,
+      "captain_uid": 0,
+      "slogan": "",
+      "total_glory": 0,
+      "weekly_glory": 0,
+      "sync_ok": false,
+      "updated_at": 1797758160
+    },
+    "last_sync_at": 1797759039
+  }
+}

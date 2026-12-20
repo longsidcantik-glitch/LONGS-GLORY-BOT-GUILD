@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LONGS BR RANK GLORY — Beranda</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<style>
+  :root{
+    --bg:#0b0c0a;--panel:#131411;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.16);
+    --text:#f5f2eb;--dim:#9ca396;--muted:#6d7367;--gold:#e2c06d;--bone:#d6c7a1;
+    --green:#34d399;--cyan:#4bd8d0;--amber:#fbbf24;--red:#f87171;--violet:#a879ff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;font-family:Inter,Segoe UI,sans-serif}
+  body{min-height:100vh;background:radial-gradient(ellipse at 12% 0%,rgba(226,192,109,.1),transparent 40%),
+    radial-gradient(ellipse at 88% 12%,rgba(52,211,153,.07),transparent 36%),
+    linear-gradient(160deg,#090a08,#11120e 52%,#0b0c0a);background-attachment:fixed;color:var(--text);
+    font-size:14px;line-height:1.55}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1100px;margin:0 auto;padding:22px 18px 60px}
+
+  /* NAVBAR */
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    padding:14px 18px;background:linear-gradient(145deg,#1c1d16,#11120e);
+    border:1px solid rgba(226,192,109,.18);border-radius:16px;margin-bottom:24px;
+    box-shadow:0 16px 40px rgba(0,0,0,.32)}
+  .nav-left{display:flex;align-items:center;gap:12px}
+  .nav-ic{width:44px;height:44px;border-radius:12px;background:linear-gradient(145deg,#565449,#d8cfbc);
+    display:flex;align-items:center;justify-content:center;font-size:18px;color:#11120d;
+    box-shadow:0 0 26px rgba(226,192,109,.22);border:1px solid rgba(255,251,244,.3)}
+  .nav-name{font-family:Orbitron,sans-serif;font-size:15px;font-weight:900;letter-spacing:1.4px;color:#fffbf4}
+  .nav-sub{font-size:10px;color:var(--dim);letter-spacing:1.3px;text-transform:uppercase;font-weight:700;margin-top:2px}
+  .nav-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+  .btn{padding:10px 16px;border-radius:10px;border:1px solid var(--line2);background:rgba(255,255,255,.04);
+    color:var(--text);font-size:12.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;
+    gap:7px;transition:.2s}
+  .btn:hover{border-color:rgba(226,192,109,.5);transform:translateY(-1px)}
+  .btn-gold{background:linear-gradient(110deg,#b09a59,#e2c06d);color:#14120b;border:0;
+    box-shadow:0 8px 22px rgba(226,192,109,.22)}
+  .btn-violet{background:linear-gradient(110deg,#6b4db1,#a879ff);color:#fff;border:0;
+    box-shadow:0 8px 22px rgba(139,99,211,.22)}
+  .btn-ghost{background:transparent}
+  .btn-lg{padding:13px 20px;font-size:13.5px}
+
+  /* HERO */
+  .hero{padding:36px 26px;border-radius:20px;background:linear-gradient(145deg,#1c1d16,#10110d);
+    border:1px solid rgba(226,192,109,.2);margin-bottom:22px;position:relative;overflow:hidden;
+    box-shadow:0 22px 60px rgba(0,0,0,.42)}
+  .hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse 70% 80% at 85% 20%,rgba(226,192,109,.12),transparent 60%),
+               radial-gradient(ellipse 60% 70% at 15% 90%,rgba(52,211,153,.08),transparent 60%)}
+  .hero-inner{position:relative;z-index:1;max-width:640px}
+  .hero-kicker{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;
+    background:rgba(52,211,153,.11);border:1px solid rgba(52,211,153,.32);color:var(--green);
+    font:800 10px 'JetBrains Mono',monospace;letter-spacing:.7px;margin-bottom:16px}
+  .hero-kicker i{width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor;
+    animation:pulse 1.5s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .hero h1{font-family:Orbitron,sans-serif;font-size:clamp(26px,4.5vw,40px);font-weight:900;
+    letter-spacing:1px;line-height:1.15;color:#fffbf4;margin-bottom:12px}
+  .hero h1 span{background:linear-gradient(100deg,#e2c06d,#fffbf4 70%);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--dim);font-size:14px;line-height:1.7;margin-bottom:22px;max-width:560px}
+  .hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+  /* STATS LIVE */
+  .stat-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:24px}
+  .stat-box{background:linear-gradient(145deg,#1c1d16,#10110d);border:1px solid rgba(226,192,109,.14);
+    border-radius:14px;padding:16px}
+  .stat-box .lbl{font-size:9.5px;color:var(--dim);text-transform:uppercase;letter-spacing:1px;font-weight:800;margin-bottom:6px}
+  .stat-box .val{font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:900;
+    background:linear-gradient(100deg,#fffbf4,#e2c06d 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* FEATURE CARDS */
+  .section-title{font-family:Orbitron,sans-serif;font-size:14px;font-weight:900;letter-spacing:1.4px;
+    color:#fffbf4;margin-bottom:14px;padding-left:12px;border-left:3px solid var(--gold)}
+  .features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px}
+  .feat{padding:20px;border-radius:16px;background:linear-gradient(145deg,#1c1d16,#10110d);
+    border:1px solid rgba(226,192,109,.14);transition:.22s;
+    box-shadow:0 14px 34px rgba(0,0,0,.28)}
+  .feat:hover{transform:translateY(-3px);border-color:rgba(226,192,109,.32);
+    box-shadow:0 22px 48px rgba(0,0,0,.4)}
+  .feat-ic{width:44px;height:44px;border-radius:12px;background:rgba(226,192,109,.14);color:var(--gold);
+    display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:14px}
+  .feat h3{font-size:14.5px;font-weight:800;color:#fffbf4;margin-bottom:8px}
+  .feat p{font-size:12.5px;color:var(--dim);line-height:1.65}
+
+  /* QUICK AUTH */
+  .auth-card{padding:24px;border-radius:18px;background:linear-gradient(145deg,#1c1d16,#10110d);
+    border:1px solid rgba(226,192,109,.18);margin-bottom:22px;box-shadow:0 18px 44px rgba(0,0,0,.32)}
+  .auth-card h2{font-family:Orbitron,sans-serif;font-size:15px;font-weight:900;letter-spacing:1.4px;
+    color:#fffbf4;margin-bottom:6px}
+  .auth-card .sub{color:var(--dim);font-size:12px;margin-bottom:18px}
+  .auth-card form{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end}
+  .field{margin:0}
+  .field label{display:block;font-size:10px;color:var(--dim);font-weight:800;letter-spacing:1px;
+    text-transform:uppercase;margin-bottom:6px}
+  .field input{width:100%;padding:11px 14px;border-radius:10px;
+    border:1px solid rgba(226,192,109,.18);background:rgba(9,10,8,.82);color:#fffbf4;
+    font-size:13.5px;outline:none;font-family:Inter,sans-serif;min-height:42px}
+  .field input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(226,192,109,.1)}
+  .auth-btn{padding:11px 20px;border-radius:10px;border:0;cursor:pointer;font-size:12.5px;font-weight:900;
+    letter-spacing:1.2px;text-transform:uppercase;color:#14120b;background:linear-gradient(110deg,#b09a59,#e2c06d);
+    box-shadow:0 10px 26px rgba(226,192,109,.22);min-height:42px;display:inline-flex;align-items:center;gap:6px}
+  .auth-btn:disabled{opacity:.6;cursor:wait}
+  .auth-msg{margin-top:12px;padding:10px 12px;border-radius:9px;font-size:12px;font-weight:700;display:none}
+  .auth-msg.ok{background:rgba(52,211,153,.09);border:1px solid rgba(52,211,153,.3);color:#6ee7b7;display:block}
+  .auth-msg.err{background:rgba(248,113,113,.09);border:1px solid rgba(248,113,113,.3);color:#fca5a5;display:block}
+
+  .footer{text-align:center;padding-top:24px;border-top:1px solid var(--line);
+    font-size:11.5px;color:var(--muted);line-height:1.8}
+  .footer b{color:var(--gold)}
+
+  @media(max-width:760px){
+    .features{grid-template-columns:1fr}
+    .stat-strip{grid-template-columns:repeat(2,1fr)}
+    .auth-card form{grid-template-columns:1fr}
+    .auth-btn{width:100%;justify-content:center}
+    .wrap{padding:14px 12px}
+    .hero{padding:26px 20px}
+  }
+
+  /* Hilangkan ikon/logo dekoratif di header pada semua halaman. */
+  .head-ic,.lg-ic,.tb-ic,.auth-ic,.nav-ic{display:none !important}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- NAVBAR -->
+  <div class="nav">
+    <div class="nav-left">
+      <div class="nav-ic"><i class="fa-solid fa-bolt"></i></div>
+      <div>
+        <div class="nav-name">LONGS BR RANK GLORY</div>
+        <div class="nav-sub">Master Web System · OB56</div>
+      </div>
+    </div>
+    <div class="nav-right" id="nav-actions">
+      <a class="btn btn-ghost" href="/login">Login</a>
+      <a class="btn btn-gold" href="/dashboard">Dashboard</a>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-kicker"><i></i> LIVE · BATTLE ROYALE RANK GLORY</div>
+      <h1>Auto Farm <span>Glory & Match</span> dengan Squad Bot</h1>
+      <p>LONGS BR RANK GLORY membantu kamu menjalankan squad bot untuk Battle Royale Rank secara otomatis. Buat squad, klaim glory, dan pantau semua akun dari satu dashboard.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold btn-lg" href="/dashboard"><i class="fa-solid fa-rocket"></i> Mulai Sekarang</a>
+        <a class="btn btn-lg" href="/login"><i class="fa-solid fa-right-to-bracket"></i> Sudah punya akun?</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIVE STATS -->
+  <div class="section-title">STATISTIK LIVE</div>
+  <div class="stat-strip">
+    <div class="stat-box"><div class="lbl">Total Akun</div><div class="val" id="st-accounts">0</div></div>
+    <div class="stat-box"><div class="lbl">Online</div><div class="val" id="st-online">0</div></div>
+    <div class="stat-box"><div class="lbl">Live Matches</div><div class="val" id="st-matches">0</div></div>
+    <div class="stat-box"><div class="lbl">Total Glory</div><div class="val" id="st-glory">0</div></div>
+  </div>
+
+  <!-- QUICK AUTH -->
+  <div class="auth-card" id="auth-card">
+    <h2>AKSES CEPAT</h2>
+    <div class="sub">Masuk ke akunmu atau buat akun baru untuk mulai farming glory.</div>
+    <form id="quick-login" onsubmit="doQuickLogin(event)">
+      <div class="field">
+        <label>Username</label>
+        <input id="q-user" type="text" placeholder="username" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input id="q-pass" type="password" placeholder="••••••" autocomplete="current-password" required>
+      </div>
+      <button class="auth-btn" id="q-btn" type="submit">
+        <i class="fa-solid fa-right-to-bracket"></i> Login
+      </button>
+    </form>
+    <div id="q-msg" class="auth-msg"></div>
+    <div style="margin-top:14px;font-size:12px;color:var(--dim)">
+      Belum punya akun? <a href="/login" style="color:var(--gold);font-weight:800">Daftar di sini →</a>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <div class="section-title">FITUR UNGGULAN</div>
+  <div class="features">
+    <div class="feat">
+      <div class="feat-ic"><i class="fa-solid fa-people-group"></i></div>
+      <h3>Squad Bot 4 Akun</h3>
+      <p>Otomatis membuat dan mengoordinasikan 4 bot dalam satu squad untuk Battle Royale Rank, lengkap dengan invite, ready, dan start match.</p>
+    </div>
+    <div class="feat">
+      <div class="feat-ic"><i class="fa-solid fa-trophy"></i></div>
+      <h3>Auto Glory Farm</h3>
+      <p>Setiap match selesai, glory langsung ditambahkan ke akun. Pantau total glory dan progress guild secara real-time.</p>
+    </div>
+    <div class="feat">
+      <div class="feat-ic"><i class="fa-solid fa-shield-halved"></i></div>
+      <h3>Aman & Terkontrol</h3>
+      <p>Pause / resume kapan saja, restart akun, dan hapus squad dari dashboard. Semua log aktivitas tercatat rapi.</p>
+    </div>
+    <div class="feat">
+      <div class="feat-ic"><i class="fa-solid fa-ticket"></i></div>
+      <h3>Coupon & Credits</h3>
+      <p>Redeem coupon untuk menambah credits, lalu gunakan credits untuk launch squad baru (1 credit = 1 bot).</p>
+    </div>
+    <div class="feat">
+      <div class="feat-ic"><i class="fa-solid fa-globe"></i></div>
+      <h3>Multi Region</h3>
+      <p>Mendukung BD, ID, IND, SG, ME, PK, BR, dan US. Pilih region sesuai kebutuhan farming kamu.</p>
+    </div>
+    <div class="feat">
+      <div class="feat-ic"><i class="fa-solid fa-gauge-high"></i></div>
+      <h3>Dashboard Real-time</h3>
+      <p>Statistik akun, match aktif, glory, dan log console ter-update otomatis setiap beberapa detik.</p>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <b>LONGS BR RANK GLORY</b> · OB56 · Master Web System<br>
+    <span style="opacity:.7">Mode: Battle Royale (BR Rank Glory) · Architecture: AIOHTTP Web</span>
+  </div>
+
+</div>
+
+<script>
+// ---------- helpers ----------
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function authMsg(m, ok=true){
+  const el=document.getElementById("q-msg");
+  el.textContent=m;el.className=ok?"auth-msg ok":"auth-msg err";
+  setTimeout(()=>{el.className="auth-msg"},4000);
+}
+
+// ---------- api ----------
+async function api(path, body=null, method="POST"){
+  const opts={method,headers:{"Content-Type":"application/json"}};
+  if(body) opts.body=JSON.stringify(body);
+  const r=await fetch(path,opts);
+  if(!r.ok) throw new Error("HTTP "+r.status);
+  return r.json();
+}
+
+// ---------- quick login ----------
+async function doQuickLogin(e){
+  e.preventDefault();
+  const u=document.getElementById("q-user").value.trim();
+  const p=document.getElementById("q-pass").value.trim();
+  const btn=document.getElementById("q-btn");
+  btn.disabled=true;
+  btn.innerHTML='<i class="fa-solid fa-circle-notch fa-spin"></i> Verifying...';
+  try{
+    const d=await api("/api/login",{username:u,password:p});
+    if(d.ok){
+      authMsg("✅ Login berhasil! Mengarahkan ke dashboard...");
+      setTimeout(()=>{ location.href="/dashboard"; }, 800);
+    } else {
+      authMsg("❌ "+(d.error||"Invalid credentials"), false);
+    }
+  }catch(ex){ authMsg("Network error: "+ex.message, false); }
+  finally{btn.disabled=false;btn.innerHTML='<i class="fa-solid fa-right-to-bracket"></i> Login';}
+}
+
+// ---------- stats live ----------
+async function loadStats(){
+  try{
+    const d=await api("/api/stats",null,"GET");
+    document.getElementById("st-accounts").textContent = d.total_accounts ?? 0;
+    document.getElementById("st-online").textContent   = d.total_online ?? 0;
+    document.getElementById("st-matches").textContent  = d.total_active_matches ?? 0;
+    document.getElementById("st-glory").textContent    = d.total_glory ?? 0;
+  }catch(e){}
+}
+
+// ---------- check session (auto-hide login form) ----------
+async function checkSession(){
+  try{
+    const r=await fetch("/api/me");
+    const d=await r.json();
+    if(d.ok){
+      // Sudah login → tampilkan tombol ke dashboard saja
+      const card=document.getElementById("auth-card");
+      card.innerHTML=`
+        <h2>HALO, @${esc(d.username)}</h2>
+        <div class="sub">Kamu sudah login sebagai <b>${esc(d.username)}</b> · Credits: <b style="color:var(--gold)">${d.credits||0}</b></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn btn-gold btn-lg" href="/dashboard"><i class="fa-solid fa-gauge-high"></i> Buka Dashboard</a>
+          ${d.is_admin ? '<a class="btn btn-violet btn-lg" href="/admin"><i class="fa-solid fa-shield-halved"></i> Admin Panel</a>' : ''}
+        </div>`;
+      const nav=document.getElementById("nav-actions");
+      nav.innerHTML=`
+        ${d.is_admin ? '<a class="btn btn-violet" href="/admin"><i class="fa-solid fa-shield-halved"></i> Admin</a>' : ''}
+        <a class="btn btn-gold" href="/dashboard"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+        <button class="btn" onclick="doLogout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>`;
+    }
+  }catch(e){}
+}
+
+async function doLogout(){
+  try{ await api("/api/logout",{}); }catch(e){}
+  location.reload();
+}
+
+// ---------- boot ----------
+loadStats();
+checkSession();
+setInterval(()=>{
+  if(document.visibilityState==="visible") loadStats();
+}, 6000);
+</script>
+</body>
+</html>

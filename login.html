@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LONGS BR RANK GLORY — Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<style>
+  :root{
+    --bg:#0b0c0a;--panel:#131411;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.16);
+    --text:#f5f2eb;--dim:#9ca396;--muted:#6d7367;--gold:#e2c06d;--bone:#d6c7a1;
+    --green:#34d399;--cyan:#4bd8d0;--amber:#fbbf24;--red:#f87171;--violet:#a879ff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;font-family:Inter,Segoe UI,sans-serif}
+  body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;
+    background:radial-gradient(ellipse at 12% 0%,rgba(226,192,109,.1),transparent 40%),
+      radial-gradient(ellipse at 88% 12%,rgba(52,211,153,.07),transparent 36%),
+      linear-gradient(160deg,#090a08,#11120e 52%,#0b0c0a);
+    background-attachment:fixed;color:var(--text);font-size:14px;line-height:1.55}
+  a{color:var(--gold);text-decoration:none;font-weight:700}
+
+  .card{width:100%;max-width:420px;padding:30px 26px;border-radius:20px;
+    background:linear-gradient(145deg,#1c1d16,#11120e);border:1px solid rgba(226,192,109,.2);
+    box-shadow:0 30px 80px rgba(0,0,0,.85),inset 0 1px rgba(255,251,244,.08);position:relative}
+  .card::before{content:"";position:absolute;inset:0 0 auto;height:2px;
+    background:linear-gradient(90deg,transparent,#b09a59,#e2c06d,transparent);border-radius:20px 20px 0 0}
+
+  .head{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+  .head-ic{width:48px;height:48px;border-radius:13px;background:linear-gradient(145deg,#565449,#d8cfbc);
+    display:flex;align-items:center;justify-content:center;font-size:20px;color:#11120d;
+    box-shadow:0 0 28px rgba(226,192,109,.24);border:1px solid rgba(255,251,244,.3);flex-shrink:0}
+  .head-title{font-family:Orbitron,sans-serif;font-size:16px;font-weight:900;letter-spacing:1.4px;color:#fffbf4}
+  .head-sub{font-size:10px;color:var(--dim);letter-spacing:1.3px;text-transform:uppercase;font-weight:700;margin-top:3px}
+
+  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px;padding:4px;
+    border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+  .tab{padding:10px;border-radius:9px;font-weight:800;font-size:12px;cursor:pointer;text-align:center;
+    color:var(--dim);transition:.2s;letter-spacing:.4px}
+  .tab.active{background:linear-gradient(110deg,#b09a59,#e2c06d);color:#14120b;
+    box-shadow:0 6px 18px rgba(226,192,109,.22)}
+
+  .field{margin-bottom:12px}
+  .field label{display:block;font-size:10px;color:var(--dim);font-weight:800;letter-spacing:1px;
+    text-transform:uppercase;margin-bottom:6px}
+  .field-wrap{position:relative}
+  .field-wrap i{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:#666;font-size:13px}
+  .field-wrap input{width:100%;padding:13px 44px 13px 42px;border-radius:11px;
+    border:1px solid rgba(226,192,109,.2);background:rgba(9,10,8,.82);color:#fffbf4;
+    font-size:14px;outline:none;font-family:Inter,sans-serif;min-height:46px}
+  .field-wrap input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(226,192,109,.11)}
+  .toggle-pw{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:34px;height:34px;
+    border:0;background:transparent;color:#888;cursor:pointer;border-radius:9px;font-size:14px}
+  .toggle-pw:hover{background:rgba(226,192,109,.1);color:#fffbf4}
+
+  .submit{width:100%;padding:14px;border:0;border-radius:11px;cursor:pointer;font-size:13px;
+    font-weight:900;letter-spacing:1.4px;text-transform:uppercase;color:#14120b;
+    background:linear-gradient(110deg,#b09a59,#e2c06d);
+    box-shadow:0 10px 30px rgba(226,192,109,.22);display:flex;align-items:center;
+    justify-content:center;gap:8px;margin-top:6px;min-height:48px}
+  .submit:disabled{opacity:.6;cursor:wait}
+  .submit:hover:not(:disabled){transform:translateY(-1px)}
+
+  .msg{min-height:18px;text-align:center;margin-top:10px;font-size:12px;font-weight:700}
+  .msg.err{color:#f87171}
+  .msg.ok{color:#6ee7b7}
+
+  .note{display:flex;align-items:center;gap:8px;margin-top:16px;color:var(--dim);
+    font-size:11px;padding-top:14px;border-top:1px solid var(--line)}
+  .note i{color:var(--green)}
+
+  .back{text-align:center;margin-top:14px;font-size:12px;color:var(--dim)}
+  .back a{color:var(--gold);font-weight:800}
+
+  .toast-wrap{position:fixed;top:14px;right:14px;z-index:9999;display:flex;flex-direction:column;gap:8px}
+  .toast{padding:11px 16px;border-radius:11px;background:#1c1d16;border:1px solid var(--line2);
+    color:#fffbf4;font-size:12px;font-weight:700;min-width:220px;
+    box-shadow:0 14px 36px rgba(0,0,0,.4);animation:slideIn .3s}
+  .toast.success{border-color:rgba(52,211,153,.4);color:#6ee7b7}
+  .toast.error{border-color:rgba(248,113,113,.4);color:#fca5a5}
+  @keyframes slideIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+
+  /* Hilangkan ikon/logo dekoratif di header pada semua halaman. */
+  .head-ic,.lg-ic,.tb-ic,.auth-ic,.nav-ic{display:none !important}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="head">
+    <div class="head-ic"><i class="fa-solid fa-bolt"></i></div>
+    <div>
+      <div class="head-title">LONGS GLORY</div>
+      <div class="head-sub">BR Rank Bot Control</div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" id="tab-login" onclick="switchTab('login')">MASUK</div>
+    <div class="tab" id="tab-register" onclick="switchTab('register')">DAFTAR</div>
+  </div>
+
+  <!-- LOGIN FORM -->
+  <form id="form-login" onsubmit="doLogin(event)">
+    <div class="field">
+      <label>Username</label>
+      <div class="field-wrap">
+        <i class="fa-solid fa-user"></i>
+        <input id="login-user" type="text" placeholder="username" autocomplete="username" required>
+      </div>
+    </div>
+    <div class="field">
+      <label>Password</label>
+      <div class="field-wrap">
+        <i class="fa-solid fa-lock"></i>
+        <input id="login-pass" type="password" placeholder="••••••" autocomplete="current-password" required>
+        <button type="button" class="toggle-pw" onclick="togglePw('login-pass', this)" aria-label="Show password">
+          <i class="fa-solid fa-eye"></i>
+        </button>
+      </div>
+    </div>
+    <div id="login-msg" class="msg"></div>
+    <button class="submit" id="login-btn" type="submit">
+      <i class="fa-solid fa-right-to-bracket"></i> Masuk
+    </button>
+  </form>
+
+  <!-- REGISTER FORM -->
+  <form id="form-register" style="display:none" onsubmit="doRegister(event)">
+    <div class="field">
+      <label>Username (min 3)</label>
+      <div class="field-wrap">
+        <i class="fa-solid fa-user-plus"></i>
+        <input id="reg-user" type="text" placeholder="username baru" autocomplete="username" required>
+      </div>
+    </div>
+    <div class="field">
+      <label>Password (min 4)</label>
+      <div class="field-wrap">
+        <i class="fa-solid fa-lock"></i>
+        <input id="reg-pass" type="password" placeholder="••••••" autocomplete="new-password" required>
+        <button type="button" class="toggle-pw" onclick="togglePw('reg-pass', this)" aria-label="Show password">
+          <i class="fa-solid fa-eye"></i>
+        </button>
+      </div>
+    </div>
+    <div class="field">
+      <label>Konfirmasi Password</label>
+      <div class="field-wrap">
+        <i class="fa-solid fa-lock"></i>
+        <input id="reg-pass2" type="password" placeholder="ulangi password" autocomplete="new-password" required>
+        <button type="button" class="toggle-pw" onclick="togglePw('reg-pass2', this)" aria-label="Show password">
+          <i class="fa-solid fa-eye"></i>
+        </button>
+      </div>
+    </div>
+    <div id="reg-msg" class="msg"></div>
+    <button class="submit" id="reg-btn" type="submit">
+      <i class="fa-solid fa-user-plus"></i> Buat Akun
+    </button>
+  </form>
+
+  <div class="note">
+    <i class="fa-solid fa-shield-halved"></i>
+    <span>Akun baru otomatis mendapat <b style="color:var(--gold)">20 credits</b> gratis.</span>
+  </div>
+
+  <div class="back">
+    <a href="/"><i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda</a>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toast-wrap"></div>
+
+<script>
+// ---------- helpers ----------
+function toast(m,t="info"){
+  const w=document.getElementById("toast-wrap"),el=document.createElement("div");
+  el.className="toast "+t;el.textContent=m;w.appendChild(el);
+  setTimeout(()=>{el.style.opacity="0";setTimeout(()=>el.remove(),300)},3000);
+}
+function setMsg(id, m, ok=true){
+  const el=document.getElementById(id);
+  el.textContent=m||"";
+  el.className="msg "+(m?(ok?"ok":"err"):"");
+}
+function togglePw(id, btn){
+  const inp=document.getElementById(id);
+  const vis=inp.type==="password";
+  inp.type=vis?"text":"password";
+  btn.innerHTML=vis?'<i class="fa-solid fa-eye-slash"></i>':'<i class="fa-solid fa-eye"></i>';
+  btn.setAttribute("aria-label", vis?"Hide password":"Show password");
+}
+
+// ---------- api ----------
+async function api(path, body=null, method="POST"){
+  const opts={method,headers:{"Content-Type":"application/json"}};
+  if(body) opts.body=JSON.stringify(body);
+  const r=await fetch(path,opts);
+  if(!r.ok) throw new Error("HTTP "+r.status);
+  return r.json();
+}
+
+// ---------- tabs ----------
+function switchTab(mode){
+  const tl=document.getElementById("tab-login"),tr=document.getElementById("tab-register");
+  const fl=document.getElementById("form-login"),fr=document.getElementById("form-register");
+  if(mode==="login"){
+    tl.classList.add("active");tr.classList.remove("active");
+    fl.style.display="block";fr.style.display="none";
+    setMsg("reg-msg","");setMsg("login-msg","");
+  } else {
+    tr.classList.add("active");tl.classList.remove("active");
+    fr.style.display="block";fl.style.display="none";
+    setMsg("reg-msg","");setMsg("login-msg","");
+  }
+}
+
+// ---------- login ----------
+async function doLogin(e){
+  e.preventDefault();
+  const u=document.getElementById("login-user").value.trim();
+  const p=document.getElementById("login-pass").value.trim();
+  const btn=document.getElementById("login-btn");
+  setMsg("login-msg","");
+  btn.disabled=true;
+  btn.innerHTML='<i class="fa-solid fa-circle-notch fa-spin"></i> Verifying...';
+  try{
+    const d=await api("/api/login",{username:u,password:p});
+    if(d.ok){
+      setMsg("login-msg","✅ Login berhasil! Mengarahkan...",true);
+      toast("Login berhasil","success");
+      setTimeout(()=>{ location.href="/dashboard"; }, 700);
+    } else {
+      setMsg("login-msg","❌ "+(d.error||"Username atau password salah"),false);
+    }
+  }catch(ex){
+    setMsg("login-msg","Network error: "+ex.message,false);
+  }finally{
+    btn.disabled=false;
+    btn.innerHTML='<i class="fa-solid fa-right-to-bracket"></i> Masuk';
+  }
+}
+
+// ---------- register ----------
+async function doRegister(e){
+  e.preventDefault();
+  const u=document.getElementById("reg-user").value.trim().toLowerCase();
+  const p=document.getElementById("reg-pass").value.trim();
+  const p2=document.getElementById("reg-pass2").value.trim();
+  const btn=document.getElementById("reg-btn");
+  setMsg("reg-msg","");
+  if(u.length<3){ setMsg("reg-msg","Username minimal 3 karakter",false); return; }
+  if(p.length<4){ setMsg("reg-msg","Password minimal 4 karakter",false); return; }
+  if(p!==p2){ setMsg("reg-msg","Konfirmasi password tidak cocok",false); return; }
+  btn.disabled=true;
+  btn.innerHTML='<i class="fa-solid fa-circle-notch fa-spin"></i> Creating...';
+  try{
+    const d=await api("/api/register",{username:u,password:p});
+    if(d.ok){
+      setMsg("reg-msg","✅ Akun berhasil dibuat! Silakan login.",true);
+      toast("Akun berhasil dibuat! +20 credits","success");
+      // Auto switch ke tab login & pre-fill
+      setTimeout(()=>{
+        switchTab("login");
+        document.getElementById("login-user").value=u;
+        document.getElementById("login-pass").value=p;
+        document.getElementById("reg-user").value="";
+        document.getElementById("reg-pass").value="";
+        document.getElementById("reg-pass2").value="";
+      }, 1000);
+    } else {
+      setMsg("reg-msg","❌ "+(d.error||"Gagal membuat akun"),false);
+    }
+  }catch(ex){
+    setMsg("reg-msg","Network error: "+ex.message,false);
+  }finally{
+    btn.disabled=false;
+    btn.innerHTML='<i class="fa-solid fa-user-plus"></i> Buat Akun';
+  }
+}
+
+// ---------- check session (kalau sudah login, langsung redirect) ----------
+async function checkSession(){
+  try{
+    const r=await fetch("/api/me");
+    const d=await r.json();
+    if(d.ok){
+      // Sudah login → redirect ke dashboard
+      location.href="/dashboard";
+    }
+  }catch(e){}
+}
+
+// ---------- boot ----------
+checkSession();
+</script>
+</body>
+</html>

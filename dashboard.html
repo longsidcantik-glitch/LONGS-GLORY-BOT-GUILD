@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LONGS BR RANK GLORY — Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<style>
+  :root{
+    --bg:#0b0c0a;--panel:#131411;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.16);
+    --text:#f5f2eb;--dim:#9ca396;--muted:#6d7367;--gold:#e2c06d;--bone:#d6c7a1;
+    --green:#34d399;--cyan:#4bd8d0;--amber:#fbbf24;--red:#f87171;--violet:#a879ff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;font-family:Inter,Segoe UI,sans-serif}
+  body{min-height:100vh;background:radial-gradient(ellipse at 12% 0%,rgba(226,192,109,.08),transparent 40%),
+    radial-gradient(ellipse at 88% 12%,rgba(52,211,153,.06),transparent 36%),
+    linear-gradient(160deg,#090a08,#11120e 52%,#0b0c0a);background-attachment:fixed;color:var(--text);
+    font-size:13.5px;line-height:1.5;padding-bottom:40px}
+  .wrap{max-width:1220px;margin:0 auto;padding:22px 18px}
+
+  /* LOGIN / REGISTER SCREEN */
+  #auth-screen{position:fixed;inset:0;z-index:5000;display:flex;align-items:center;justify-content:center;padding:20px;
+    background:radial-gradient(ellipse at 50% 42%,rgba(226,192,109,.12),transparent 44%),rgba(5,7,5,.96);
+    backdrop-filter:blur(20px)}
+  .auth-card{width:100%;max-width:400px;padding:30px 26px;border-radius:20px;
+    background:linear-gradient(145deg,#1c1d16,#11120e);border:1px solid rgba(226,192,109,.2);
+    box-shadow:0 30px 80px rgba(0,0,0,.85),inset 0 1px rgba(255,251,244,.08)}
+  .auth-head{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+  .auth-ic{width:46px;height:46px;border-radius:13px;background:linear-gradient(145deg,#565449,#d8cfbc);
+    display:flex;align-items:center;justify-content:center;font-size:19px;color:#11120d;
+    box-shadow:0 0 26px rgba(226,192,109,.22);border:1px solid rgba(255,251,244,.3)}
+  .auth-title{font-family:Orbitron,sans-serif;font-size:16px;font-weight:900;letter-spacing:1.4px;color:#fffbf4}
+  .auth-sub{font-size:10px;color:var(--dim);letter-spacing:1.3px;text-transform:uppercase;font-weight:700;margin-top:3px}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+  .tab{padding:11px;border-radius:10px;border:1px solid var(--line2);background:rgba(255,255,255,.03);
+    color:var(--dim);font-weight:800;font-size:12px;cursor:pointer;text-align:center;transition:.2s}
+  .tab.active{background:linear-gradient(110deg,#b09a59,#e2c06d);color:#14120b;border-color:transparent;
+    box-shadow:0 8px 22px rgba(226,192,109,.2)}
+  .field{margin-bottom:12px}
+  .field label{display:block;font-size:10px;color:var(--dim);font-weight:800;letter-spacing:1px;
+    text-transform:uppercase;margin-bottom:6px}
+  .field input{width:100%;padding:13px 14px;border-radius:11px;border:1px solid rgba(226,192,109,.2);
+    background:rgba(9,10,8,.82);color:#fffbf4;font-size:14px;outline:none;font-family:Inter,sans-serif}
+  .field input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(226,192,109,.1)}
+  .auth-btn{width:100%;padding:13px;border:0;border-radius:11px;cursor:pointer;font-size:13px;font-weight:900;
+    letter-spacing:1.4px;text-transform:uppercase;color:#14120b;background:linear-gradient(110deg,#b09a59,#e2c06d);
+    box-shadow:0 10px 30px rgba(226,192,109,.22);margin-top:6px}
+  .auth-btn:disabled{opacity:.6;cursor:wait}
+  .auth-err{min-height:16px;text-align:center;margin-top:10px;color:#f87171;font-size:12px;font-weight:700}
+
+  /* DASHBOARD */
+  #dash-screen{display:none}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    padding:14px 18px;background:linear-gradient(145deg,#1c1d16,#11120e);
+    border:1px solid rgba(226,192,109,.18);border-radius:16px;margin-bottom:16px;
+    box-shadow:0 16px 40px rgba(0,0,0,.32)}
+  .tb-left{display:flex;align-items:center;gap:12px}
+  .tb-ic{width:44px;height:44px;border-radius:12px;background:linear-gradient(145deg,#565449,#d8cfbc);
+    display:flex;align-items:center;justify-content:center;font-size:18px;color:#11120d;
+    box-shadow:0 0 26px rgba(226,192,109,.2);border:1px solid rgba(255,251,244,.3)}
+  .tb-name{font-family:Orbitron,sans-serif;font-size:15px;font-weight:900;letter-spacing:1.4px;color:#fffbf4}
+  .tb-sub{font-size:10px;color:var(--dim);letter-spacing:1.3px;text-transform:uppercase;font-weight:700;margin-top:2px}
+  .tb-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .user-pill{padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.04);
+    border:1px solid var(--line2);font-size:12px;font-weight:700;color:var(--text)}
+  .user-pill b{color:var(--gold);font-family:'JetBrains Mono',monospace}
+
+  .btn{padding:10px 15px;border-radius:10px;border:1px solid var(--line2);background:rgba(255,255,255,.04);
+    color:var(--text);font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;
+    gap:7px;transition:.2s}
+  .btn:hover{border-color:rgba(226,192,109,.5);transform:translateY(-1px)}
+  .btn-gold{background:linear-gradient(110deg,#b09a59,#e2c06d);color:#14120b;border:0;
+    box-shadow:0 8px 22px rgba(226,192,109,.2)}
+  .btn-violet{background:linear-gradient(110deg,#6b4db1,#a879ff);color:#fff;border:0;
+    box-shadow:0 8px 22px rgba(139,99,211,.22)}
+  .btn-danger{color:#fca5a5;border-color:rgba(248,113,113,.32)}
+  .btn-sm{padding:6px 10px;font-size:11px;border-radius:8px;min-height:30px}
+
+  .stat-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+  .stat-box{background:linear-gradient(145deg,#1c1d16,#10110d);border:1px solid rgba(226,192,109,.14);
+    border-radius:14px;padding:16px}
+  .stat-box .lbl{font-size:9.5px;color:var(--dim);text-transform:uppercase;letter-spacing:1px;font-weight:800;margin-bottom:6px}
+  .stat-box .val{font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:900;
+    background:linear-gradient(100deg,#fffbf4,#e2c06d 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat-box .hint{font-size:10px;color:var(--muted);margin-top:4px}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+  .card{background:linear-gradient(145deg,#1c1d16,#10110d);border:1px solid rgba(226,192,109,.14);
+    border-radius:16px;overflow:hidden;box-shadow:0 16px 38px rgba(0,0,0,.32)}
+  .card-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;
+    justify-content:space-between;gap:10px;flex-wrap:wrap;min-height:56px}
+  .card-title-wrap{display:flex;align-items:center;gap:10px}
+  .card-ic{width:32px;height:32px;border-radius:9px;background:rgba(226,192,109,.14);color:var(--gold);
+    display:flex;align-items:center;justify-content:center;font-size:13px}
+  .card-title{font-size:13.5px;font-weight:800;color:#fffbf4;letter-spacing:.3px}
+  .card-body{padding:18px}
+
+  .row{display:flex;gap:8px;flex-wrap:wrap}
+  .row > *{flex:1;min-width:120px}
+  .field{margin-bottom:12px}
+  .field label{display:block;font-size:10px;color:var(--dim);font-weight:800;letter-spacing:1px;
+    text-transform:uppercase;margin-bottom:6px}
+  .field input,.field select{width:100%;padding:11px 14px;border-radius:10px;
+    border:1px solid rgba(226,192,109,.18);background:rgba(9,10,8,.82);color:#fffbf4;
+    font-size:13.5px;outline:none;font-family:Inter,sans-serif;min-height:42px}
+  .field input:focus,.field select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(226,192,109,.1)}
+
+  .scroll{max-height:380px;overflow-y:auto;padding:14px}
+  .scroll::-webkit-scrollbar{width:6px}
+  .scroll::-webkit-scrollbar-thumb{background:#3a3324;border-radius:10px}
+
+  .item{padding:12px 14px;border-radius:11px;background:rgba(255,255,255,.03);
+    border:1px solid var(--line);margin-bottom:8px}
+  .item:last-child{margin-bottom:0}
+  .item-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+  .item-title{font-size:13px;font-weight:800;color:#fffbf4}
+  .item-sub{font-size:11px;color:var(--dim);margin-top:3px}
+  .item-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;font-size:11px;color:var(--dim)}
+  .item-meta b{color:var(--gold);font-family:'JetBrains Mono',monospace}
+  .item-acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+
+  .badge{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 9px;
+    font:800 9.5px 'JetBrains Mono',monospace;letter-spacing:.5px;white-space:nowrap}
+  .badge.online{background:rgba(52,211,153,.13);color:var(--green);border:1px solid rgba(52,211,153,.3)}
+  .badge.match{background:rgba(75,216,208,.13);color:var(--cyan);border:1px solid rgba(75,216,208,.3)}
+  .badge.paused{background:rgba(251,191,36,.13);color:var(--amber);border:1px solid rgba(251,191,36,.3)}
+  .badge.off{background:rgba(248,113,113,.13);color:var(--red);border:1px solid rgba(248,113,113,.3)}
+  .badge.done{background:rgba(168,135,255,.14);color:#a887ff;border:1px solid rgba(168,135,255,.3)}
+
+  #msg{padding:11px 14px;border-radius:10px;font-size:12px;font-weight:700;display:none;margin-bottom:12px}
+  #msg.ok{background:rgba(52,211,153,.09);border:1px solid rgba(52,211,153,.3);color:#6ee7b7;display:block}
+  #msg.err{background:rgba(248,113,113,.09);border:1px solid rgba(248,113,113,.3);color:#fca5a5;display:block}
+
+  .empty{text-align:center;padding:32px 16px;color:var(--muted);font-size:12px}
+  .empty i{font-size:28px;color:#3a3324;display:block;margin-bottom:10px}
+
+  .toast-wrap{position:fixed;top:14px;right:14px;z-index:9999;display:flex;flex-direction:column;gap:8px}
+  .toast{padding:11px 16px;border-radius:11px;background:#1c1d16;border:1px solid var(--line2);
+    color:#fffbf4;font-size:12px;font-weight:700;min-width:220px;box-shadow:0 14px 36px rgba(0,0,0,.4);
+    animation:slideIn .3s}
+  .toast.success{border-color:rgba(52,211,153,.4);color:#6ee7b7}
+  .toast.error{border-color:rgba(248,113,113,.4);color:#fca5a5}
+  @keyframes slideIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+
+  @media(max-width:760px){
+    .grid{grid-template-columns:1fr}
+    .stat-strip{grid-template-columns:repeat(2,1fr)}
+    .wrap{padding:14px 12px}
+  }
+
+  /* ==================== LAUNCH MODAL ==================== */
+  .launch-modal-bg {
+    position: fixed; inset: 0; z-index: 9999;
+    display: none; align-items: center; justify-content: center;
+    padding: 20px; background: rgba(5, 7, 5, .8);
+    backdrop-filter: blur(10px);
+  }
+  .launch-modal-bg.active { display: flex; }
+
+  .launch-modal {
+    width: 100%; max-width: 460px;
+    background: linear-gradient(145deg, #1a1b15, #0f100c);
+    border: 1px solid rgba(226, 192, 109, .25);
+    border-radius: 18px;
+    box-shadow: 0 30px 90px rgba(0,0,0,.85), inset 0 1px rgba(255,251,244,.06);
+    padding: 22px 22px 18px;
+    color: var(--text);
+    animation: popIn .35s cubic-bezier(.2,.8,.2,1);
+  }
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(.92) translateY(20px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .lm-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
+  .lm-head-left { display: flex; gap: 12px; align-items: center; }
+  .lm-icon {
+    width: 44px; height: 44px; border-radius: 11px;
+    background: rgba(248,113,113,.1);
+    border: 1px solid rgba(248,113,113,.35);
+    color: #ff5a5a; font-size: 18px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .lm-kicker { font-size: 10px; color: #9ca396; letter-spacing: 1.3px; text-transform: uppercase; font-weight: 800; }
+  .lm-title { font-size: 16px; font-weight: 900; letter-spacing: 1.2px; text-transform: uppercase; color: #fffbf4; margin-top: 2px; }
+  .lm-close {
+    width: 36px; height: 36px; border-radius: 9px;
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
+    color: #9ca396; cursor: pointer; font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .lm-close:hover { background: rgba(255,255,255,.1); color: #fffbf4; }
+  .lm-sub { font-size: 12.5px; color: var(--dim); margin-bottom: 16px; line-height: 1.5; }
+
+  .lm-info-box {
+    background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.06);
+    border-radius: 11px; padding: 12px 14px; margin-bottom: 14px;
+  }
+  .lm-info-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; font-size: 12.5px; border-bottom: 1px solid rgba(255,255,255,.04); }
+  .lm-info-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .lm-info-row:first-child { padding-top: 0; }
+  .lm-info-label { color: #8f95a0; }
+  .lm-info-value { color: #fffbf4; font-weight: 800; font-family: 'JetBrains Mono', monospace; }
+  .lm-info-value.cost { color: #ff6b6b; }
+
+  .lm-steps { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 20px; }
+  .lm-step { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .lm-step-ic {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12);
+    color: #667080; display: flex; align-items: center; justify-content: center; font-size: 16px;
+    transition: all .3s;
+  }
+  .lm-step-lbl { font-size: 10px; color: #667080; text-align: center; font-weight: 700; letter-spacing: .3px; }
+  .lm-step.active .lm-step-ic { background: rgba(226,192,109,.15); border-color: rgba(226,192,109,.5); color: #e2c06d; box-shadow: 0 0 20px rgba(226,192,109,.25); }
+  .lm-step.active .lm-step-lbl { color: #e2c06d; }
+  .lm-step.done .lm-step-ic { background: rgba(52,211,153,.15); border-color: rgba(52,211,153,.5); color: #34d399; }
+  .lm-step.done .lm-step-lbl { color: #34d399; }
+  .lm-step-connector { flex: 0 0 24px; height: 2px; background: rgba(255,255,255,.08); border-radius: 2px; margin-top: -20px; transition: background .3s; }
+  .lm-step-connector.done { background: linear-gradient(90deg,#34d399,#226e55); }
+
+  .lm-progress-title { font-size: 13px; font-weight: 800; color: #fffbf4; margin-bottom: 10px; }
+  .lm-progress-meta { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+  .lm-progress-label { font-size: 10px; color: #8f95a0; text-transform: uppercase; letter-spacing: .8px; font-weight: 700; }
+  .lm-progress-count { font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 900; color: #fffbf4; }
+  .lm-progress-count b { color: #e2c06d; }
+  .lm-progress-time { font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 900; color: #fffbf4; }
+
+  .lm-bar { height: 6px; background: rgba(255,255,255,.06); border-radius: 99px; overflow: hidden; margin-bottom: 12px; position: relative; }
+  .lm-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #ff5a5a, #ffb84d, #34d399, #4bd8d0); border-radius: inherit; transition: width .4s ease; position: relative; }
+  .lm-bar-fill::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,.3), transparent); animation: shimmer 1.5s infinite; }
+  @keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+
+  .lm-log-box {
+    background: rgba(0,0,0,.4); border: 1px solid rgba(255,255,255,.06);
+    border-radius: 10px; padding: 10px 12px; max-height: 110px; overflow-y: auto;
+    font: 500 11.5px/1.6 'JetBrains Mono', monospace; color: #cbd1c5; margin-bottom: 14px;
+  }
+  .lm-log-box::-webkit-scrollbar { width: 4px; }
+  .lm-log-box::-webkit-scrollbar-thumb { background: #3a3324; border-radius: 4px; }
+  .lm-log-line { display: flex; gap: 6px; align-items: flex-start; padding: 3px 0; }
+  .lm-log-dot { width: 6px; height: 6px; border-radius: 50%; background: #34d399; margin-top: 5px; flex-shrink: 0; animation: pulseDot 1.5s infinite; }
+  @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+  .lm-log-line.ok { color: #6ee7b7; }
+  .lm-log-line.err { color: #fca5a5; }
+
+  .lm-footer-btn {
+    width: 100%; padding: 13px; border: 0; border-radius: 11px;
+    font-size: 12.5px; font-weight: 900; letter-spacing: 1.3px;
+    text-transform: uppercase; color: #4a4a4a;
+    background: rgba(255,255,255,.04); cursor: not-allowed;
+  }
+  .lm-footer-btn.ready { background: linear-gradient(110deg, #b09a59, #e2c06d); color: #14120b; cursor: pointer; box-shadow: 0 10px 26px rgba(226,192,109,.22); }
+  .lm-footer-btn.ready:hover { transform: translateY(-1px); }
+
+  /* Hilangkan ikon/logo dekoratif di header pada semua halaman. */
+  .head-ic,.lg-ic,.tb-ic,.auth-ic,.nav-ic{display:none !important}
+</style>
+</head>
+<body>
+
+<!-- ================= AUTH SCREEN ================= -->
+<div id="auth-screen">
+  <div class="auth-card">
+    <div class="auth-head">
+      <div class="auth-ic"><i class="fa-solid fa-bolt"></i></div>
+      <div>
+        <div class="auth-title">LONGS GLORY</div>
+        <div class="auth-sub">BR Rank Bot Control</div>
+      </div>
+    </div>
+    <div class="tabs">
+      <div class="tab active" id="tab-login" onclick="switchTab('login')">MASUK</div>
+      <div class="tab" id="tab-register" onclick="switchTab('register')">DAFTAR</div>
+    </div>
+
+    <form id="form-login" onsubmit="doLogin(event)">
+      <div class="field">
+        <label>Username</label>
+        <input id="login-user" type="text" placeholder="username" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input id="login-pass" type="password" placeholder="••••••" autocomplete="current-password" required>
+      </div>
+      <div id="login-err" class="auth-err"></div>
+      <button class="auth-btn" id="login-btn" type="submit">
+        <i class="fa-solid fa-right-to-bracket"></i> Masuk
+      </button>
+    </form>
+
+    <form id="form-register" style="display:none" onsubmit="doRegister(event)">
+      <div class="field">
+        <label>Username (min 3)</label>
+        <input id="reg-user" type="text" placeholder="username baru" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label>Password (min 4)</label>
+        <input id="reg-pass" type="password" placeholder="••••••" autocomplete="new-password" required>
+      </div>
+      <div id="reg-err" class="auth-err"></div>
+      <button class="auth-btn" id="reg-btn" type="submit">
+        <i class="fa-solid fa-user-plus"></i> Buat Akun
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- ================= DASHBOARD SCREEN ================= -->
+<div id="dash-screen">
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="tb-left">
+      <div class="tb-ic"><i class="fa-solid fa-bolt"></i></div>
+      <div>
+        <div class="tb-name">LONGS GLORY</div>
+        <div class="tb-sub">Dashboard Pengguna</div>
+      </div>
+    </div>
+    <div class="tb-right">
+      <div class="user-pill">@<span id="me-username">-</span> · <b id="me-credits">0</b> credits</div>
+      <button class="btn btn-danger" onclick="doLogout()">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+      </button>
+    </div>
+  </div>
+
+  <div id="msg"></div>
+
+  <!-- STATS -->
+  <div class="stat-strip">
+    <div class="stat-box"><div class="lbl">Total Akun</div><div class="val" id="st-accounts">0</div></div>
+    <div class="stat-box"><div class="lbl">Online</div><div class="val" id="st-online">0</div></div>
+    <div class="stat-box"><div class="lbl">Live Matches</div><div class="val" id="st-matches">0</div></div>
+    <div class="stat-box"><div class="lbl">Total Glory</div><div class="val" id="st-glory">0</div></div>
+  </div>
+
+  <!-- LAUNCH SQUAD -->
+  <div class="card" style="margin-bottom:14px">
+    <div class="card-head">
+      <div class="card-title-wrap">
+        <div class="card-ic"><i class="fa-solid fa-rocket"></i></div>
+        <div class="card-title">Launch Squad Baru</div>
+      </div>
+      <span style="font-size:11px;color:var(--dim)">1 credit = 1 bot</span>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="field" style="margin:0">
+          <label>Region</label>
+          <select id="region">
+            <option value="BD">BD (Bangladesh)</option>
+            <option value="ID">ID (Indonesia)</option>
+            <option value="IND">IND (India)</option>
+            <option value="SG">SG (Singapore)</option>
+            <option value="ME">ME (Middle East)</option>
+            <option value="PK">PK (Pakistan)</option>
+            <option value="BR">BR (Brazil)</option>
+            <option value="US">US (United States)</option>
+          </select>
+        </div>
+        <div class="field" style="margin:0">
+          <label>Clan / Guild ID</label>
+          <input id="clan_id" type="text" placeholder="e.g. 3101807266">
+        </div>
+        <div class="field" style="margin:0">
+          <label>Bot Count (1–4)</label>
+          <input id="count" type="number" value="4" min="1" max="4">
+        </div>
+      </div>
+      <button class="btn btn-gold" onclick="launchSquad()" style="width:100%;justify-content:center;margin-top:8px">
+        <i class="fa-solid fa-rocket"></i> Launch Squad
+      </button>
+    </div>
+  </div>
+
+  <!-- REDEEM COUPON -->
+  <div class="card" style="margin-bottom:14px">
+    <div class="card-head">
+      <div class="card-title-wrap">
+        <div class="card-ic"><i class="fa-solid fa-ticket"></i></div>
+        <div class="card-title">Redeem Coupon</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="field" style="margin:0;flex:2">
+          <label>Kode Coupon</label>
+          <input id="coupon-code" type="text" placeholder="LONGS-WELCOME" style="text-transform:uppercase">
+        </div>
+        <button class="btn btn-violet" onclick="redeemCoupon()" style="flex:1;justify-content:center;min-height:42px">
+          <i class="fa-solid fa-gift"></i> Redeem
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <!-- ACCOUNTS -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title-wrap">
+          <div class="card-ic"><i class="fa-solid fa-users"></i></div>
+          <div class="card-title">Akun Aktif</div>
+        </div>
+        <button class="btn btn-sm" onclick="loadAccounts()"><i class="fa-solid fa-rotate"></i></button>
+      </div>
+      <div class="scroll" id="accounts-box">
+        <div class="empty"><i class="fa-solid fa-users"></i>Loading accounts...</div>
+      </div>
+    </div>
+
+    <!-- TEAMS -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title-wrap">
+          <div class="card-ic"><i class="fa-solid fa-people-group"></i></div>
+          <div class="card-title">Tim / Squad</div>
+        </div>
+        <button class="btn btn-sm" onclick="loadTeams()"><i class="fa-solid fa-rotate"></i></button>
+      </div>
+      <div class="scroll" id="teams-box">
+        <div class="empty"><i class="fa-solid fa-people-group"></i>Loading teams...</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<div class="toast-wrap" id="toast-wrap"></div>
+
+<!-- ==================== LAUNCH MODAL ==================== -->
+<div class="launch-modal-bg" id="launch-modal">
+  <div class="launch-modal">
+
+    <div class="lm-head">
+      <div class="lm-head-left">
+        <div class="lm-icon"><i class="fa-solid fa-bolt"></i></div>
+        <div>
+          <div class="lm-kicker">New group</div>
+          <div class="lm-title">Launching Your Group</div>
+        </div>
+      </div>
+      <button class="lm-close" onclick="closeLaunchModal()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div class="lm-sub">Live updates from the guest generator & launch service.</div>
+
+    <div class="lm-info-box">
+      <div class="lm-info-row">
+        <span class="lm-info-label">Account region</span>
+        <span class="lm-info-value" id="lm-region">ID</span>
+      </div>
+      <div class="lm-info-row">
+        <span class="lm-info-label">Clan ID</span>
+        <span class="lm-info-value" id="lm-clan">-</span>
+      </div>
+      <div class="lm-info-row">
+        <span class="lm-info-label">Launch cost</span>
+        <span class="lm-info-value cost" id="lm-cost">4 credits</span>
+      </div>
+    </div>
+
+    <div class="lm-steps">
+      <div class="lm-step" id="lm-step-1">
+        <div class="lm-step-ic"><i class="fa-solid fa-check"></i></div>
+        <div class="lm-step-lbl">Connect</div>
+      </div>
+      <div class="lm-step-connector" id="lm-conn-1"></div>
+      <div class="lm-step" id="lm-step-2">
+        <div class="lm-step-ic"><i class="fa-solid fa-users"></i></div>
+        <div class="lm-step-lbl">Accounts</div>
+      </div>
+      <div class="lm-step-connector" id="lm-conn-2"></div>
+      <div class="lm-step" id="lm-step-3">
+        <div class="lm-step-ic"><i class="fa-solid fa-shield-halved"></i></div>
+        <div class="lm-step-lbl">Group ready</div>
+      </div>
+    </div>
+
+    <div class="lm-progress-title" id="lm-progress-title">Generating accounts · 0 of 4</div>
+
+    <div class="lm-progress-meta">
+      <div>
+        <div class="lm-progress-label">Accounts generated</div>
+        <div class="lm-progress-count"><b id="lm-count">0</b> / <span id="lm-total">4</span></div>
+      </div>
+      <div>
+        <div class="lm-progress-label" style="text-align:right">Elapsed time</div>
+        <div class="lm-progress-time" id="lm-time">0:00</div>
+      </div>
+    </div>
+
+    <div class="lm-bar"><div class="lm-bar-fill" id="lm-bar-fill"></div></div>
+
+    <div class="lm-log-box" id="lm-log-box">
+      <div class="lm-log-line">
+        <div class="lm-log-dot"></div>
+        <div>Waiting for generator...</div>
+      </div>
+    </div>
+
+    <button class="lm-footer-btn" id="lm-footer-btn" disabled>
+      <span id="lm-footer-text">Launching...</span>
+    </button>
+
+  </div>
+</div>
+
+<script>
+// ---------- helpers ----------
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function toast(m,t="info"){
+  const w=document.getElementById("toast-wrap"),el=document.createElement("div");
+  el.className="toast "+t;el.textContent=m;w.appendChild(el);
+  setTimeout(()=>{el.style.opacity="0";setTimeout(()=>el.remove(),300)},3000);
+}
+function msg(m,ok=true){
+  const el=document.getElementById("msg");
+  el.textContent=m;el.className=ok?"ok":"err";
+  setTimeout(()=>{el.className="";el.textContent=""},4000);
+}
+
+// ---------- api ----------
+async function api(path, body=null, method="POST"){
+  const opts={method,headers:{"Content-Type":"application/json"}};
+  if(body) opts.body=JSON.stringify(body);
+  const r=await fetch(path,opts);
+  if(!r.ok) throw new Error("HTTP "+r.status);
+  return r.json();
+}
+
+// ---------- tabs ----------
+function switchTab(mode){
+  const tl=document.getElementById("tab-login");
+  const tr=document.getElementById("tab-register");
+  const fl=document.getElementById("form-login");
+  const fr=document.getElementById("form-register");
+  if(mode==="login"){
+    tl.classList.add("active"); tr.classList.remove("active");
+    fl.style.display="block"; fr.style.display="none";
+  } else {
+    tr.classList.add("active"); tl.classList.remove("active");
+    fr.style.display="block"; fl.style.display="none";
+  }
+}
+
+// ---------- login ----------
+async function doLogin(e){
+  e.preventDefault();
+  const u=document.getElementById("login-user").value.trim();
+  const p=document.getElementById("login-pass").value.trim();
+  const err=document.getElementById("login-err");
+  const btn=document.getElementById("login-btn");
+  err.textContent=""; btn.disabled=true;
+  btn.innerHTML='<i class="fa-solid fa-circle-notch fa-spin"></i> Verifying...';
+  try{
+    const d=await api("/api/login",{username:u,password:p});
+    if(d.ok){
+      await enterDashboard();
+    } else {
+      err.textContent=d.error||"Invalid credentials";
+    }
+  }catch(ex){ err.textContent="Network error: "+ex.message; }
+  finally{btn.disabled=false;btn.innerHTML='<i class="fa-solid fa-right-to-bracket"></i> Masuk';}
+}
+
+// ---------- register ----------
+async function doRegister(e){
+  e.preventDefault();
+  const u=document.getElementById("reg-user").value.trim();
+  const p=document.getElementById("reg-pass").value.trim();
+  const err=document.getElementById("reg-err");
+  const btn=document.getElementById("reg-btn");
+  err.textContent="";
+  if(u.length<3){ err.textContent="Username min 3 karakter"; return; }
+  if(p.length<4){ err.textContent="Password min 4 karakter"; return; }
+  btn.disabled=true;
+  btn.innerHTML='<i class="fa-solid fa-circle-notch fa-spin"></i> Creating...';
+  try{
+    const d=await api("/api/register",{username:u,password:p});
+    if(d.ok){
+      toast("Akun berhasil dibuat! Silakan login.","success");
+      switchTab("login");
+      document.getElementById("login-user").value=u;
+      document.getElementById("login-pass").value=p;
+      document.getElementById("reg-user").value="";
+      document.getElementById("reg-pass").value="";
+    } else {
+      err.textContent=d.error||"Register failed";
+    }
+  }catch(ex){ err.textContent="Network error: "+ex.message; }
+  finally{btn.disabled=false;btn.innerHTML='<i class="fa-solid fa-user-plus"></i> Buat Akun';}
+}
+
+async function enterDashboard(){
+  document.getElementById("auth-screen").style.display="none";
+  document.getElementById("dash-screen").style.display="block";
+  await loadMe();
+  refreshAll();
+  setInterval(()=>{
+    if(document.visibilityState==="visible") refreshAll();
+  },6000);
+}
+
+async function doLogout(){
+  try{ await api("/api/logout",{}); }catch(e){}
+  location.reload();
+}
+
+async function checkSession(){
+  try{
+    const r=await fetch("/api/me");
+    const d=await r.json();
+    if(d.ok) await enterDashboard();
+  }catch(e){}
+}
+
+async function loadMe(){
+  try{
+    const d=await api("/api/me",null,"GET");
+    if(d.ok){
+      document.getElementById("me-username").textContent=d.username;
+      document.getElementById("me-credits").textContent=d.credits||0;
+    }
+  }catch(e){}
+}
+
+// ---------- refresh ----------
+async function refreshAll(){
+  await Promise.allSettled([loadStats(), loadAccounts(), loadTeams(), loadMe()]);
+}
+
+// ---------- stats ----------
+async function loadStats(){
+  try{
+    const d=await api("/api/stats",null,"GET");
+    document.getElementById("st-accounts").textContent = d.total_accounts ?? 0;
+    document.getElementById("st-online").textContent   = d.total_online ?? 0;
+    document.getElementById("st-matches").textContent  = d.total_active_matches ?? 0;
+    document.getElementById("st-glory").textContent    = d.total_glory ?? 0;
+  }catch(e){}
+}
+
+// ---------- accounts ----------
+async function loadAccounts(){
+  try{
+    const d=await api("/api/state",null,"GET");
+    const box=document.getElementById("accounts-box");
+    const list=d.accounts||[];
+    if(!list.length){
+      box.innerHTML='<div class="empty"><i class="fa-solid fa-users"></i>Belum ada akun aktif</div>';
+      return;
+    }
+    box.innerHTML=list.map(a=>{
+      const st=(a.status||"OFFLINE").toUpperCase();
+      let cls="off";
+      if(st.includes("MATCH")) cls="match";
+      else if(st==="DONE") cls="done";
+      else if(a.is_paused||st==="PAUSED") cls="paused";
+      else if(st.includes("ONLINE")||st.includes("CONNECT")||st.includes("IN_TEAM")||st.includes("SEARCH")) cls="online";
+      return `<div class="item">
+        <div class="item-head">
+          <div>
+            <div class="item-title">${esc(a.nickname||a.uid)}</div>
+            <div class="item-sub">UID: ${esc(a.uid)}</div>
+          </div>
+          <span class="badge ${cls}">${esc(st)}</span>
+        </div>
+        <div class="item-meta">
+          <span>Matches: <b>${a.matches||0}</b></span>
+          <span>Glory: <b>${a.clan_glory||0}</b></span>
+          <span>Level: <b>${a.level||1}</b></span>
+          <span>Region: <b>${esc(a.region||"-")}</b></span>
+        </div>
+        <div class="item-acts">
+          <button class="btn btn-sm" onclick="pauseAccount('${esc(a.uid)}')">
+            <i class="fa-solid fa-${a.is_paused?'play':'pause'}"></i> ${a.is_paused?'Resume':'Pause'}
+          </button>
+        </div>
+      </div>`;
+    }).join("");
+  }catch(e){}
+}
+
+async function pauseAccount(uid){
+  try{
+    const d=await api("/api/account/pause",{uid});
+    toast(`Akun ${uid}: ${d.is_paused?"PAUSED":"RESUMED"}`,"success");
+    loadAccounts();
+  }catch(e){ toast("Gagal: "+e.message,"error"); }
+}
+
+// ---------- teams ----------
+async function loadTeams(){
+  try{
+    const d=await api("/api/teams",null,"GET");
+    const box=document.getElementById("teams-box");
+    const list=d.teams||[];
+    if(!list.length){
+      box.innerHTML='<div class="empty"><i class="fa-solid fa-people-group"></i>Belum ada tim</div>';
+      return;
+    }
+    box.innerHTML=list.map(t=>{
+      const gid=String(t.group_id||t.clan_id||"-");
+      const name=(t.clan_info&&t.clan_info.clan_name)||t.clan_name||("Guild "+(t.clan_id||"-"));
+      return `<div class="item">
+        <div class="item-head">
+          <div>
+            <div class="item-title">${esc(name)}</div>
+            <div class="item-sub">Group: ${esc(gid)} • Region: ${esc(t.region||"-")}</div>
+          </div>
+        </div>
+        <div class="item-meta">
+          <span>Bots: <b>${t.alive_bots||0}/${t.count||0}</b></span>
+          <span>Active: <b>${t.active_matches||0}</b></span>
+          <span>Played: <b>${t.matches_played||0}</b></span>
+          <span>Glory: <b>${Number(t.group_glory||0).toLocaleString()}</b></span>
+        </div>
+      </div>`;
+    }).join("");
+  }catch(e){}
+}
+
+// ---------- launch modal logic ----------
+let _lmTimer=null,_lmElapsedTimer=null,_lmStartTime=0,_lmPollActive=false,_lmFirstFinishAt=null;
+
+function openLaunchModal(region,clanId,count){
+  document.getElementById("lm-region").textContent=region||"ID";
+  document.getElementById("lm-clan").textContent=clanId||"-";
+  document.getElementById("lm-cost").textContent=(count||1)+" credits";
+  document.getElementById("lm-total").textContent=count||4;
+  document.getElementById("lm-count").textContent="0";
+  document.getElementById("lm-bar-fill").style.width="0%";
+  document.getElementById("lm-progress-title").textContent=`Generating accounts · 0 of ${count||4}`;
+  document.getElementById("lm-footer-btn").classList.remove("ready");
+  document.getElementById("lm-footer-btn").disabled=true;
+  document.getElementById("lm-footer-text").textContent="Launching...";
+
+  document.getElementById("lm-step-1").className="lm-step done";
+  document.getElementById("lm-conn-1").className="lm-step-connector done";
+  document.getElementById("lm-step-2").className="lm-step active";
+  document.getElementById("lm-conn-2").className="lm-step-connector";
+  document.getElementById("lm-step-3").className="lm-step";
+
+  document.getElementById("lm-log-box").innerHTML=`
+    <div class="lm-log-line">
+      <div class="lm-log-dot"></div>
+      <div>Connecting to guest generator...</div>
+    </div>`;
+
+  document.getElementById("launch-modal").classList.add("active");
+
+  _lmStartTime=Date.now();
+  _lmFirstFinishAt=null;
+  if(_lmElapsedTimer) clearInterval(_lmElapsedTimer);
+  _lmElapsedTimer=setInterval(()=>{
+    const s=Math.floor((Date.now()-_lmStartTime)/1000);
+    document.getElementById("lm-time").textContent=`${Math.floor(s/60)}:${(s%60).toString().padStart(2,"0")}`;
+  },500);
+
+  _lmPollActive=true;
+  pollLaunchProgress(count);
+}
+
+function closeLaunchModal(){
+  document.getElementById("launch-modal").classList.remove("active");
+  if(_lmTimer) clearTimeout(_lmTimer);
+  if(_lmElapsedTimer) clearInterval(_lmElapsedTimer);
+  _lmPollActive=false;
+  loadAccounts(); loadTeams(); loadMe();
+}
+
+async function pollLaunchProgress(totalCount){
+  if(!_lmPollActive) return;
+  try{
+    const r=await fetch("/api/progress");
+    const d=await r.json();
+    const done=parseInt(d.create_meta?.done||0,10);
+    const total=parseInt(d.create_meta?.total||totalCount||4,10);
+    const progress=d.create_progress||[];
+    const creating=!!d.creating;
+
+    document.getElementById("lm-count").textContent=done;
+    document.getElementById("lm-total").textContent=total;
+    const pct=total>0?Math.min(100,(done/total)*100):0;
+    document.getElementById("lm-bar-fill").style.width=pct+"%";
+    document.getElementById("lm-progress-title").textContent=`Generating accounts · ${done} of ${total}`;
+
+    const logBox=document.getElementById("lm-log-box");
+    const recent=progress.slice(-4);
+    if(recent.length){
+      logBox.innerHTML=recent.map(line=>{
+        const isErr=/error|fail|err/i.test(line);
+        const isOk=/ok|created|active|saved/i.test(line);
+        const cls=isErr?"err":(isOk?"ok":"");
+        return `<div class="lm-log-line ${cls}">
+          <div class="lm-log-dot" style="${isErr?'background:#f87171':(isOk?'background:#34d399':'background:#e2c06d')}"></div>
+          <div>${esc(line)}</div>
+        </div>`;
+      }).join("");
+      logBox.scrollTop=logBox.scrollHeight;
+    }
+
+    if(done>0&&done<total){
+      document.getElementById("lm-step-2").className="lm-step active";
+    }
+
+    // ✅ SUKSES
+    if(done>=total&&total>0){
+      document.getElementById("lm-step-2").className="lm-step done";
+      document.getElementById("lm-conn-2").className="lm-step-connector done";
+      document.getElementById("lm-step-3").className="lm-step done";
+      document.getElementById("lm-bar-fill").style.width="100%";
+      document.getElementById("lm-progress-title").textContent=`✅ Group ready! ${done} of ${total} bots active`;
+      const btn=document.getElementById("lm-footer-btn");
+      btn.classList.add("ready");
+      btn.disabled=false;
+      document.getElementById("lm-footer-text").textContent="View Accounts";
+      if(_lmPollActive){
+        _lmPollActive=false;
+        if(_lmElapsedTimer) clearInterval(_lmElapsedTimer);
+      }
+      return;
+    }
+
+    // ⏳ Masih creating → poll lagi
+    if(creating){
+      _lmTimer=setTimeout(()=>pollLaunchProgress(totalCount),1000);
+      return;
+    }
+
+    // ⚠️ Grace period 5 detik sebelum menyatakan gagal
+    if(!_lmFirstFinishAt){
+      _lmFirstFinishAt=Date.now();
+      _lmTimer=setTimeout(()=>pollLaunchProgress(totalCount),800);
+      return;
+    }
+    const elapsedSinceFinish=Date.now()-_lmFirstFinishAt;
+    if(elapsedSinceFinish<5000){
+      _lmTimer=setTimeout(()=>pollLaunchProgress(totalCount),800);
+      return;
+    }
+
+    // ❌ Benar-benar gagal
+    if(done===0){
+      const lastLog=progress[progress.length-1]||"Tidak ada detail error";
+      document.getElementById("lm-progress-title").textContent="❌ Generation failed";
+      document.getElementById("lm-log-box").innerHTML=`
+        <div class="lm-log-line err">
+          <div class="lm-log-dot" style="background:#f87171"></div>
+          <div>${esc(lastLog)}</div>
+        </div>`;
+      const btn=document.getElementById("lm-footer-btn");
+      btn.classList.add("ready");
+      btn.disabled=false;
+      document.getElementById("lm-footer-text").textContent="Close";
+      _lmPollActive=false;
+      if(_lmElapsedTimer) clearInterval(_lmElapsedTimer);
+      return;
+    }
+
+    // done>0 tapi <total dan creating=false → masih lanjut
+    _lmTimer=setTimeout(()=>pollLaunchProgress(totalCount),1500);
+  }catch(e){
+    _lmTimer=setTimeout(()=>pollLaunchProgress(totalCount),1500);
+  }
+}
+
+document.addEventListener("DOMContentLoaded",()=>{
+  const btn=document.getElementById("lm-footer-btn");
+  if(btn) btn.addEventListener("click",()=>{ if(btn.classList.contains("ready")) closeLaunchModal(); });
+  const bg=document.getElementById("launch-modal");
+  if(bg) bg.addEventListener("click",(e)=>{ if(e.target===bg) closeLaunchModal(); });
+});
+
+// ---------- launch squad (dengan modal) ----------
+async function launchSquad(){
+  const region=document.getElementById("region").value;
+  const clan_id=document.getElementById("clan_id").value.trim();
+  const count=parseInt(document.getElementById("count").value,10);
+  if(!clan_id){ msg("Clan / Guild ID wajib diisi",false); return; }
+  if(!(count>=1&&count<=4)){ msg("Bot count harus 1–4",false); return; }
+
+  openLaunchModal(region,clan_id,count);
+
+  try{
+    const d=await api("/api/start_guild",{region,clan_id,count});
+    if(d.ok){
+      loadMe();
+    } else {
+      document.getElementById("lm-progress-title").textContent="❌ "+(d.error||"Gagal");
+      document.getElementById("lm-log-box").innerHTML=`
+        <div class="lm-log-line err">
+          <div class="lm-log-dot" style="background:#f87171"></div>
+          <div>${esc(d.error||"Failed")}</div>
+        </div>`;
+      _lmPollActive=false;
+      const btn=document.getElementById("lm-footer-btn");
+      btn.classList.add("ready"); btn.disabled=false;
+      document.getElementById("lm-footer-text").textContent="Close";
+    }
+  }catch(e){
+    document.getElementById("lm-progress-title").textContent="❌ Network error";
+    document.getElementById("lm-log-box").innerHTML=`
+      <div class="lm-log-line err">
+        <div class="lm-log-dot" style="background:#f87171"></div>
+        <div>${esc(e.message)}</div>
+      </div>`;
+    _lmPollActive=false;
+  }
+}
+
+// ---------- redeem coupon ----------
+async function redeemCoupon(){
+  const code=document.getElementById("coupon-code").value.trim().toUpperCase();
+  if(!code){ msg("Masukkan kode coupon",false); return; }
+  try{
+    const d=await api("/api/redeem",{code});
+    if(d.ok){
+      msg(`✅ Coupon berhasil! +${d.credits_added} credits (saldo: ${d.new_balance})`,"ok");
+      document.getElementById("coupon-code").value="";
+      loadMe();
+    } else {
+      msg("❌ "+(d.error||"Coupon tidak valid"),"err");
+    }
+  }catch(e){ msg("Network error: "+e.message,false); }
+}
+
+// ---------- boot ----------
+checkSession();
+</script>
+</body>
+</html>
